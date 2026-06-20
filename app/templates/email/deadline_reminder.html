@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Напоминание о дедлайне - Paykar ILM{% endblock %}
+
+{% block content %}
+<h2>{{ name }}, напоминание о дедлайне!</h2>
+
+{% if days_left == 0 %}
+<div class="warning-box">
+    <strong>Внимание!</strong> Сегодня последний день для завершения курса "{{ course_title }}".
+</div>
+{% elif days_left == 1 %}
+<div class="warning-box">
+    <strong>Внимание!</strong> До дедлайна курса "{{ course_title }}" остался 1 день.
+</div>
+{% else %}
+<div class="info-box">
+    <strong>Напоминание:</strong> До дедлайна курса "{{ course_title }}" осталось {{ days_left }} дн.
+</div>
+{% endif %}
+
+<p>Не забудьте завершить обучение вовремя, чтобы получить сертификат и баллы.</p>
+
+<p style="text-align: center;">
+    <a href="{{ course_url }}" class="button">Продолжить обучение</a>
+</p>
+
+<p>Если у вас возникли трудности с прохождением курса, обратитесь в службу поддержки.</p>
+
+<p>С уважением,<br>Команда Paykar ILM</p>
+{% endblock %}

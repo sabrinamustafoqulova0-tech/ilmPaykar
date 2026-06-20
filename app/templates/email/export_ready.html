@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Экспорт готов - Paykar ILM{% endblock %}
+
+{% block content %}
+<h2>{{ name }}, ваш экспорт готов!</h2>
+
+<div class="info-box">
+    <strong>Тип экспорта:</strong> {{ export_type }}<br>
+    <strong>Доступен до:</strong> {{ expires_at }}
+</div>
+
+<p>Файл экспорта готов к скачиванию. Ссылка будет активна ограниченное время.</p>
+
+<p style="text-align: center;">
+    <a href="{{ download_url }}" class="button">Скачать файл</a>
+</p>
+
+<p>Если ссылка не работает, запросите экспорт повторно в разделе "Экспорт".</p>
+
+<p>С уважением,<br>Команда Paykar ILM</p>
+{% endblock %}

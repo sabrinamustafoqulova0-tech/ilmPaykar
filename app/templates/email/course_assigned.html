@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Назначен курс - Paykar ILM{% endblock %}
+
+{% block content %}
+<h2>{{ name }}, вам назначен новый курс!</h2>
+
+<div class="info-box">
+    <strong>Курс:</strong> {{ course_title }}
+    {% if deadline %}
+    <br><strong>Срок выполнения:</strong> {{ deadline }}
+    {% endif %}
+</div>
+
+<p>Пройдите курс, чтобы получить новые знания и навыки.</p>
+
+<p style="text-align: center;">
+    <a href="{{ course_url }}" class="button">Начать обучение</a>
+</p>
+
+{% if deadline %}
+<p><strong>Важно:</strong> Пожалуйста, завершите курс до указанного срока.</p>
+{% endif %}
+
+<p>Удачи в обучении!<br>Команда Paykar ILM</p>
+{% endblock %}

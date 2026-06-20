@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сертификат - {{ certificate_number }}</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DejaVu Sans', 'Arial', sans-serif;
+            width: 297mm;
+            height: 210mm;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+        }
+
+        .certificate {
+            width: 100%;
+            height: 100%;
+            padding: 15mm;
+            position: relative;
+        }
+
+        .border-outer {
+            width: 100%;
+            height: 100%;
+            border: 3px solid #1a365d;
+            padding: 5mm;
+        }
+
+        .border-inner {
+            width: 100%;
+            height: 100%;
+            border: 1px solid #2c5282;
+            padding: 10mm;
+            background: white;
+            position: relative;
+        }
+
+        .corner {
+            position: absolute;
+            width: 30mm;
+            height: 30mm;
+            border: 2px solid #c6a94a;
+        }
+
+        .corner-tl { top: 5mm; left: 5mm; border-right: none; border-bottom: none; }
+        .corner-tr { top: 5mm; right: 5mm; border-left: none; border-bottom: none; }
+        .corner-bl { bottom: 5mm; left: 5mm; border-right: none; border-top: none; }
+        .corner-br { bottom: 5mm; right: 5mm; border-left: none; border-top: none; }
+
+        .content {
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .header {
+            margin-bottom: 10mm;
+        }
+
+        .logo {
+            font-size: 28pt;
+            font-weight: bold;
+            color: #1a365d;
+            letter-spacing: 3px;
+        }
+
+        .title {
+            font-size: 36pt;
+            font-weight: bold;
+            color: #c6a94a;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin: 10mm 0;
+        }
+
+        .subtitle {
+            font-size: 14pt;
+            color: #4a5568;
+            margin-bottom: 5mm;
+        }
+
+        .recipient {
+            font-size: 28pt;
+            font-weight: bold;
+            color: #1a365d;
+            margin: 8mm 0;
+            border-bottom: 2px solid #c6a94a;
+            display: inline-block;
+            padding: 0 20mm 3mm;
+        }
+
+        .description {
+            font-size: 14pt;
+            color: #4a5568;
+            margin: 5mm 0;
+        }
+
+        .course-title {
+            font-size: 18pt;
+            font-weight: bold;
+            color: #2c5282;
+            margin: 5mm 0;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 10mm;
+        }
+
+        .qr-section {
+            text-align: left;
+        }
+
+        .qr-code {
+            width: 25mm;
+            height: 25mm;
+        }
+
+        .qr-label {
+            font-size: 8pt;
+            color: #718096;
+            margin-top: 2mm;
+        }
+
+        .date-section {
+            text-align: center;
+        }
+
+        .date {
+            font-size: 12pt;
+            color: #4a5568;
+        }
+
+        .certificate-number {
+            font-size: 10pt;
+            color: #a0aec0;
+            margin-top: 3mm;
+        }
+
+        .signature-section {
+            text-align: right;
+        }
+
+        .signature-line {
+            width: 50mm;
+            border-top: 1px solid #4a5568;
+            margin-bottom: 2mm;
+        }
+
+        .signature-name {
+            font-size: 12pt;
+            color: #4a5568;
+        }
+
+        .signature-title {
+            font-size: 10pt;
+            color: #718096;
+        }
+
+        {% if valid_until %}
+        .validity {
+            font-size: 11pt;
+            color: #718096;
+            margin-top: 3mm;
+        }
+        {% endif %}
+    </style>
+</head>
+<body>
+    <div class="certificate">
+        <div class="border-outer">
+            <div class="border-inner">
+                <div class="corner corner-tl"></div>
+                <div class="corner corner-tr"></div>
+                <div class="corner corner-bl"></div>
+                <div class="corner corner-br"></div>
+
+                <div class="content">
+                    <div class="header">
+                        <div class="logo">{{ issuer_name | upper }}</div>
+                        <div class="title">Сертификат</div>
+                        <div class="subtitle">настоящим подтверждает, что</div>
+                    </div>
+
+                    <div class="main">
+                        <div class="recipient">{{ user_name }}</div>
+                        <div class="description">успешно завершил(а) обучение по программе</div>
+                        <div class="course-title">{{ course_title }}</div>
+                    </div>
+
+                    <div class="footer">
+                        <div class="qr-section">
+                            <img src="{{ qr_code }}" class="qr-code" alt="QR Code">
+                            <div class="qr-label">Проверить сертификат</div>
+                        </div>
+
+                        <div class="date-section">
+                            <div class="date">{{ completion_date }}</div>
+                            <div class="certificate-number">{{ certificate_number }}</div>
+                            {% if valid_until %}
+                            <div class="validity">Действителен до: {{ valid_until }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="signature-section">
+                            <div class="signature-line"></div>
+                            <div class="signature-name">{{ issuer_name }}</div>
+                            <div class="signature-title">Руководитель L&D</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

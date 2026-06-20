@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Поздравляем с сертификатом - Paykar ILM{% endblock %}
+
+{% block content %}
+<h2>Поздравляем, {{ name }}!</h2>
+
+<p>Вы успешно завершили курс и получили сертификат:</p>
+
+<div class="info-box">
+    <strong>Курс:</strong> {{ course_title }}
+</div>
+
+<p>Сертификат прикреплён к этому письму в формате PDF. Вы также можете скачать его из личного кабинета.</p>
+
+<p style="text-align: center;">
+    <a href="{{ download_url }}" class="button">Скачать сертификат</a>
+</p>
+
+<p>Продолжайте обучение, чтобы получить новые сертификаты и достижения!</p>
+
+<p>С уважением,<br>Команда Paykar ILM</p>
+{% endblock %}
